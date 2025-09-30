@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>R2 UI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">R2 UI</div>
+      <div class="actions">
+        <button id="btn-credentials">Ayarlar</button>
+        <button id="btn-upload">Yükle</button>
+        <button id="btn-mkdir">Klasör Oluştur</button>
+        <button id="btn-refresh">Yenile</button>
+      </div>
+    </header>
+
+    <section id="cred-section" class="modal hidden">
+      <div class="modal-inner">
+        <h3>Cloudflare R2 Bilgileri</h3>
+        <label>Account ID
+          <input id="accountId" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
+        </label>
+        <label>Access Key ID
+          <input id="accessKeyId" placeholder="AKIA..." />
+        </label>
+        <label>Secret Access Key
+          <input id="secretAccessKey" type="password" />
+        </label>
+        <label>Bucket
+          <input id="bucket" placeholder="bucket-adı" />
+        </label>
+        <div class="row">
+          <button id="btn-save-creds">Kaydet</button>
+          <button id="btn-test-creds" class="secondary">Test Et</button>
+          <button id="btn-close-creds" class="ghost">Kapat</button>
+        </div>
+        <div id="cred-status" class="status"></div>
+      </div>
+    </section>
+
+    <main>
+      <div class="pathbar">
+        <span>Klasör:</span>
+        <input id="prefix" value="" />
+        <button id="btn-go">Git</button>
+      </div>
+
+      <div id="list" class="list"></div>
+    </main>
+
+    <footer>
+      <div id="footer-status">Hazır</div>
+      <div id="upload-progress" class="progress hidden">
+        <div class="progress-bar"><span id="progress-bar" style="width:0%"></span></div>
+        <div class="progress-text" id="progress-text">0%</div>
+      </div>
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+  </html>

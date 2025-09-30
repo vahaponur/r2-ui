@@ -1,0 +1,19 @@
+{
+  "name": "r2-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare R2 desktop client (S3 API) with encrypted credentials",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.637.0",
+    "@aws-sdk/lib-storage": "^3.637.0",
+    "keytar": "^7.9.0"
+  },
+  "devDependencies": {
+    "electron": "^32.1.2"
+  }
+}
